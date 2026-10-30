@@ -1,0 +1,24 @@
+{
+  "name": "mlp-informatica",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "build": "node scripts/build.mjs",
+    "db:generate": "drizzle-kit generate",
+    "start": "node server/index.mjs --production",
+    "test": "node --test server/lead-service.test.mjs server/http.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "drizzle-kit": "^0.30.6",
+    "drizzle-orm": "^0.38.4",
+    "vite": "^5.4.11"
+  }
+}

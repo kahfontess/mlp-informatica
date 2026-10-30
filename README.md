@@ -1,0 +1,73 @@
+# MLP Informática — projeto institucional
+
+Site comercial com direção visual corporativa, conteúdo em português e páginas próprias para ERP, software sob medida, outsourcing, empresa, contato e privacidade.
+
+## Executar no computador
+
+Requer Node.js 20.13 ou superior e npm. Abra esta pasta no VS Code e execute:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+Acesse **http://localhost:3000**. O arquivo `INICIAR.cmd` também inicia o projeto. Para encerrar, pressione Ctrl+C no terminal.
+
+Para rodar a versão compilada:
+
+```powershell
+npm.cmd run build
+npm.cmd start
+```
+
+O servidor aceita `HOST` e `PORT` para adaptar o endereço. As configurações opcionais estão em `.env.example`; copie para `.env` somente se precisar alterá-las.
+
+## O que está implementado
+
+- Página inicial com apresentação, referências de clientes do site original, três soluções, oito módulos interativos, expertise, abordagem, perguntas frequentes e formulário.
+- Páginas de solução com benefícios, escopo e direcionamento ao contato com interesse preenchido.
+- Navegação responsiva, menu de soluções, FAQ expansível, acesso por teclado, preferência por movimento reduzido e links de telefone, WhatsApp e LinkedIn.
+- Formulário com validação no navegador e no servidor, consentimento, limite de requisições, campo antispam, protocolo e proteção contra duplicação de envios.
+- Fontes e imagens locais, metadados de título e descrição por página e ícone próprio.
+- Servidor Node.js para o computador e Worker com banco D1 para a prévia privada hospedada.
+
+## Arquitetura
+
+React 18 + Vite + CSS próprio + ícones Lucide. Nenhum serviço de rastreamento, widget externo ou biblioteca de animação.
+
+`src/content.js` centraliza os contatos, soluções, módulos e perguntas para facilitar a manutenção. `src/main.jsx` contém as páginas e os componentes; `src/styles.css` define a identidade e os pontos de adaptação.
+
+`server/index.mjs` atende o site e a API local. `shared/lead-validation.mjs` compartilha a validação entre o servidor e o Worker. `worker/index.js` implementa a versão hospedada. `scripts/build.mjs` gera o frontend e o Worker com os arquivos incorporados.
+
+## Contatos comerciais
+
+Na execução local, os envios ficam em `server/data/leads.jsonl`, fora da pasta pública e ignorados pelo Git. Cada linha contém o registro de um contato. A API não permite consultar esses dados pelo navegador.
+
+Na prévia hospedada, os contatos são preservados na tabela privada `leads` do banco D1. O site não possui painel público para consultar contatos.
+
+Uma integração comercial pode ser configurada com `LEAD_WEBHOOK_URL` e, se necessário, `LEAD_WEBHOOK_TOKEN`. O endpoint deve utilizar HTTPS. Sem essa configuração, o formulário **registra o contato, mas não envia e-mail nem notifica uma equipe externa**. O registro é preservado mesmo se uma notificação falhar. Não há fila automática de novas tentativas de notificação.
+
+Na hospedagem própria com proxy reverso, configure `PUBLIC_ORIGIN` com a origem HTTPS exata do site. Utilize armazenamento persistente para `LEADS_DIR` e mantenha os arquivos privados.
+
+## Verificação
+
+```powershell
+npm.cmd run build
+npm.cmd test
+```
+
+Os testes cobrem validação, consentimento, antispam, duplicação concorrente e após reinício, limite de tentativas, rotas de produção, bloqueio de acesso a arquivos privados e submissão HTTP com persistência. A conferência visual é feita separadamente no navegador.
+
+## Base editorial e materiais
+
+Conteúdo institucional, módulos, tempo de experiência, telefones e os três clientes foram obtidos de https://www.mlpinformatica.com/ em 30/10/2026. O vínculo de Milton Paggiatto como diretor-presidente foi consultado no perfil enviado: https://www.linkedin.com/in/milton-paggiatto-bb7a2a2a/.
+
+Os logotipos dos clientes são os materiais já apresentados pelo site original. As fotografias de arquitetura, escritório e operação são ilustrativas, obtidas no Unsplash: `photo-1486406146926-c627a92ad1ab`, `photo-1497366754035-f200968a6e72`, `photo-1581092921461-eab62e97a780`. Tipografia Manrope, distribuída pelo Google Fonts. Os ícones são do Lucide.
+
+A nova marca tipográfica é uma proposta visual para este projeto. As descrições de abordagem e benefícios foram redigidas para a proposta comercial; não constituem garantia de resultados nem promessa de prazo. Não foram inventados números de desempenho, depoimentos, certificações ou preços.
+
+## Para a publicação definitiva
+
+Confirmar com a empresa: identidade visual, autorização atual de uso dos logotipos de clientes, contatos comerciais, capacidades vigentes dos módulos fiscais, condições de atendimento e aviso de privacidade. Definir também o destino dos contatos e o domínio/hospedagem. Fotografias reais da equipe, imagens autorizadas do ERP e cases aprovados podem enriquecer a próxima versão.
+
+A prévia de projeto usa acesso privado e não substitui o domínio oficial da MLP.

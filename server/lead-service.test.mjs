@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { validateLead, createLeadStore, createRateLimiter } from './lead-service.mjs';
+const sample = () => ({ name: 'Contato de teste', company: 'Empresa de teste', email: 'TESTE@example.com', phone: '(11) 99999-0000', interest: 'ERP · Gestão integrada', message: 'Teste local', consent: true, submissionId: randomUUID(), source: '/contato', website: '' });
+test('valida e normaliza uma solicitação comercial', () => { const result = validateLead({ ...sample(), name: '  Contato de teste  ' }); assert.equal(result.lead.name, 'Contato de teste'); assert.equal(result.lead.email, 'teste@example.com'); });
+test('rejeita contato sem consentimento e informações inválidas', () => { for (const change of [{ consent: false }, { email: 'invalido' }, { phone: '123' }, { interest: 'inventado' }, { submissionId: '../x' }]) assert.ok(validateLead({ ...sample(), ...change }).error); });
+test('o campo antispam impede o registro', () => { assert.equal(validateLead({ ...sample(), website: 'https://spam.invalid' }).spam, true); });
+test('envios repetidos ou simultâneos não duplicam o mesmo contato', async () => { const dir = await mkdtemp(path.join(tmpdir(), 'mlp-test-')); try { const store = createLeadStore(dir); const lead = validateLead(sample()).lead; const results = await Promise.all([store.save(lead), store.save(lead), store.save(lead)]); assert.equal(results.filter(r => r.created).length, 1); assert.equal(new Set(results.map(r => r.record.protocol)).size, 1); const lines = (await readFile(path.join(dir, 'leads.jsonl'), 'utf8')).trim().split('\n'); assert.equal(lines.length, 1); assert.equal(JSON.parse(lines[0]).consent, true); } finally { await rm(dir, { recursive: true }); } });
+test('um contato continua reconhecido após reiniciar o armazenamento', async () => { const dir = await mkdtemp(path.join(tmpdir(), 'mlp-test-')); try { const lead = validateLead(sample()).lead; const first = await createLeadStore(dir).save(lead); const second = await createLeadStore(dir).save(lead); assert.equal(second.created, false); assert.equal(second.record.protocol, first.record.protocol); } finally { await rm(dir, { recursive: true }); } });
+test('limita abuso e libera a janela após o intervalo', () => { const allowed = createRateLimiter({ maximum: 2, interval: 1000 }); assert.equal(allowed('a', 0), true); assert.equal(allowed('a', 1), true); assert.equal(allowed('a', 2), false); assert.equal(allowed('b', 2), true); assert.equal(allowed('a', 1001), true); });
