@@ -11,7 +11,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Acesse **http://localhost:3000**. O arquivo `INICIAR.cmd` também inicia o projeto. Para encerrar, pressione Ctrl+C no terminal.
+Acesse **http://localhost:3000**. O arquivo `INICIAR.cmd` também inicia o projeto. Para abrir a versão já compilada sem instalar dependências, execute `VISUALIZAR.cmd` (requer apenas Node.js). Para encerrar, pressione Ctrl+C no terminal.
 
 Para rodar a versão compilada:
 
