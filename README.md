@@ -62,9 +62,15 @@ Os testes cobrem validação, consentimento, antispam, duplicação concorrente 
 
 Conteúdo institucional, módulos, tempo de experiência, telefones e os três clientes foram obtidos de https://www.mlpinformatica.com/ em 30/10/2026. O vínculo de Milton Paggiatto como diretor-presidente foi consultado no perfil enviado: https://www.linkedin.com/in/milton-paggiatto-bb7a2a2a/.
 
-Os logotipos dos clientes são os materiais já apresentados pelo site original. As fotografias de arquitetura, escritório e operação são ilustrativas, obtidas no Unsplash: `photo-1486406146926-c627a92ad1ab`, `photo-1497366754035-f200968a6e72`, `photo-1581092921461-eab62e97a780`. Tipografia Manrope, distribuída pelo Google Fonts. Os ícones são do Lucide.
+Os logotipos dos clientes são os materiais já apresentados pelo site original. As fotografias de arquitetura e escritório são ilustrativas, obtidas no Unsplash: `photo-1486406146926-c627a92ad1ab` e `photo-1497366754035-f200968a6e72`. A imagem ilustrativa dos racks de servidores em `public/images/server-racks.png` foi gerada por IA para este projeto e não representa instalações reais da MLP. Tipografia Manrope, distribuída pelo Google Fonts. Os ícones são do Lucide.
 
-A nova marca tipográfica é uma proposta visual para este projeto. As descrições de abordagem e benefícios foram redigidas para a proposta comercial; não constituem garantia de resultados nem promessa de prazo. Não foram inventados números de desempenho, depoimentos, certificações ou preços.
+O logotipo utilizado é uma restauração em alta resolução da imagem fornecida pelo usuário, em `public/images/mlp-logo-sharp.png`. A referência original foi preservada em `public/images/mlp-logo-original.png`. A edição usou a ferramenta integrada de imagens com o pedido de melhorar resolução, nitidez e bordas, preservando letras, anel orbital e cores metálicas, com transparência e contornos definidos para uso no site. As descrições de abordagem e benefícios foram redigidas para a proposta comercial; não constituem garantia de resultados nem promessa de prazo. Não foram inventados números de desempenho, depoimentos, certificações ou preços.
+
+## Executar pelo VS Code
+
+Abra esta pasta no VS Code e pressione **F5**, selecionando **MLP: site em localhost**. A configuração abre o servidor no terminal integrado, com atualização durante a edição. Acesse **http://localhost:3000**. Para encerrar a sessão iniciada por F5, use **Shift+F5**.
+
+Também há a tarefa **MLP: iniciar site local**, disponível em **Terminal → Run Task**. Use uma das opções de cada vez para evitar dois servidores na mesma porta.
 
 ## Para a publicação definitiva
 

@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MLP: iniciar site local",
+      "type": "process",
+      "command": "node",
+      "args": ["server/index.mjs"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "HOST": "localhost", "PORT": "3000" } },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "mlp-server",
+        "pattern": { "regexp": "^(?!)()()()$", "file": 1, "line": 2, "message": 3 },
+        "background": { "activeOnStart": true, "beginsPattern": "MLP Informática", "endsPattern": "Local: http://" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    }
+  ]
+}
