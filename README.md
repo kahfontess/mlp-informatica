@@ -2,7 +2,7 @@
 
 Projeto pessoal aplicado a uma proposta de site institucional para a MLP Informática, com direção visual corporativa, conteúdo em português e páginas próprias para ERP, software sob medida, outsourcing, empresa, contato e privacidade. Não é projeto acadêmico nem o ERP/DataFlex excluído desta seleção. O desenvolvimento do site não equivale à implementação do sistema ERP anunciado.
 
-Código-fonte: [kahfontess/mlp-informatica](https://github.com/kahfontess/mlp-informatica). O endereço e as verificações da demonstração estão em [VERIFICACAO.md](VERIFICACAO.md).
+Demonstração pública: [MLP Informática](https://mlp-informatica-projeto.carlos-eduardo-fonte.chatgpt.site). Código-fonte: [kahfontess/mlp-informatica](https://github.com/kahfontess/mlp-informatica). O endereço e as verificações da demonstração estão em [VERIFICACAO.md](VERIFICACAO.md).
 
 ## Executar no computador
 
