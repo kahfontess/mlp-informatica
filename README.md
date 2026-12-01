@@ -1,13 +1,15 @@
 # MLP Informática — projeto institucional
 
-Site comercial com direção visual corporativa, conteúdo em português e páginas próprias para ERP, software sob medida, outsourcing, empresa, contato e privacidade.
+Projeto pessoal aplicado a uma proposta de site institucional para a MLP Informática, com direção visual corporativa, conteúdo em português e páginas próprias para ERP, software sob medida, outsourcing, empresa, contato e privacidade. Não é projeto acadêmico nem o ERP/DataFlex excluído desta seleção. O desenvolvimento do site não equivale à implementação do sistema ERP anunciado.
+
+Código-fonte: [kahfontess/mlp-informatica](https://github.com/kahfontess/mlp-informatica). O endereço e as verificações da demonstração estão em [VERIFICACAO.md](VERIFICACAO.md).
 
 ## Executar no computador
 
-Requer Node.js 20.13 ou superior e npm. Abra esta pasta no VS Code e execute:
+Requer Node.js 24 LTS e npm. O launcher também reconhece o runtime compatível já instalado neste computador, sem alterar a instalação global. Em outro computador, instale Node 24 ou configure `MLP_NODE_PATH`. Abra esta pasta no VS Code e execute:
 
 ```powershell
-npm.cmd install
+npm.cmd ci
 npm.cmd run dev
 ```
 
@@ -29,7 +31,7 @@ O servidor aceita `HOST` e `PORT` para adaptar o endereço. As configurações o
 - Navegação responsiva, menu de soluções, FAQ expansível, acesso por teclado, preferência por movimento reduzido e links de telefone, WhatsApp e LinkedIn.
 - Formulário com validação no navegador e no servidor, consentimento, limite de requisições, campo antispam, protocolo e proteção contra duplicação de envios.
 - Fontes e imagens locais, metadados de título e descrição por página e ícone próprio.
-- Servidor Node.js para o computador e Worker com banco D1 para a prévia privada hospedada.
+- Servidor Node.js para o computador e Worker com banco D1 para a demonstração hospedada.
 
 ## Arquitetura
 
@@ -56,7 +58,7 @@ npm.cmd run build
 npm.cmd test
 ```
 
-Os testes cobrem validação, consentimento, antispam, duplicação concorrente e após reinício, limite de tentativas, rotas de produção, bloqueio de acesso a arquivos privados e submissão HTTP com persistência. A conferência visual é feita separadamente no navegador.
+Dez testes cobrem validação, consentimento, antispam, duplicação concorrente e após reinício, limite de tentativas, rotas de produção, bloqueio de acesso a arquivos privados e submissão HTTP com persistência. Os três testes adicionais executam o Worker com a migração real em SQLite local, verificando protocolo, deduplicação, erros de entrada, cabeçalhos e rotas; não substituem a conferência do D1 hospedado. A conferência visual é feita separadamente no navegador.
 
 ## Base editorial e materiais
 
@@ -76,4 +78,8 @@ Também há a tarefa **MLP: iniciar site local**, disponível em **Terminal → 
 
 Confirmar com a empresa: identidade visual, autorização atual de uso dos logotipos de clientes, contatos comerciais, capacidades vigentes dos módulos fiscais, condições de atendimento e aviso de privacidade. Definir também o destino dos contatos e o domínio/hospedagem. Fotografias reais da equipe, imagens autorizadas do ERP e cases aprovados podem enriquecer a próxima versão.
 
-A prévia de projeto usa acesso privado e não substitui o domínio oficial da MLP.
+A demonstração de portfólio não substitui o domínio oficial da MLP. O formulário público solicita dados fictícios e informa que não encaminha mensagens à empresa. A publicação oficial e uma integração comercial são etapas separadas.
+
+## Dependências revisadas em 1 dez. 2026
+
+Vite 8.4.0, plugin React 6.1.1, esbuild explícito 0.28.2, Drizzle ORM 0.45.4 e Drizzle Kit 0.31.11. A atualização removeu os alertas altos observados em Vite e Drizzle ORM. Restam quatro alertas moderados na cadeia de ferramentas do Drizzle Kit, que usa esbuild antigo; não foi aplicado `audit fix --force`. O Worker publicado é um pacote compilado, sem esses servidores de desenvolvimento. Migrações aplicadas foram preservadas integralmente.

@@ -5,11 +5,20 @@
       "type": "node",
       "request": "launch",
       "name": "MLP: site em localhost",
-      "program": "${workspaceFolder}/server/index.mjs",
+      "program": "${workspaceFolder}/scripts/run.mjs",
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",
-      "skipFiles": ["<node_internals>/**"],
-      "env": { "HOST": "localhost", "PORT": "3000" }
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "env": {
+        "HOST": "localhost",
+        "PORT": "3000"
+      },
+      "args": [
+        "dev"
+      ],
+      "autoAttachChildProcesses": true
     }
   ]
 }

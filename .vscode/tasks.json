@@ -5,15 +5,37 @@
       "label": "MLP: iniciar site local",
       "type": "process",
       "command": "node",
-      "args": ["server/index.mjs"],
-      "options": { "cwd": "${workspaceFolder}", "env": { "HOST": "localhost", "PORT": "3000" } },
+      "args": [
+        "scripts/run.mjs",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HOST": "localhost",
+          "PORT": "3000"
+        }
+      },
       "isBackground": true,
       "problemMatcher": {
         "owner": "mlp-server",
-        "pattern": { "regexp": "^(?!)()()()$", "file": 1, "line": 2, "message": 3 },
-        "background": { "activeOnStart": true, "beginsPattern": "MLP Informática", "endsPattern": "Local: http://" }
+        "pattern": {
+          "regexp": "^(?!)()()()$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "MLP Informática",
+          "endsPattern": "Local: http://"
+        }
       },
-      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
     }
   ]
 }

@@ -4,11 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node server/index.mjs",
-    "build": "node scripts/build.mjs",
+    "dev": "node scripts/run.mjs dev",
+    "build": "node scripts/run.mjs build",
     "db:generate": "drizzle-kit generate",
-    "start": "node server/index.mjs --production",
-    "test": "node --test server/lead-service.test.mjs server/http.test.mjs"
+    "start": "node scripts/run.mjs start",
+    "test": "node scripts/run.mjs test"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -16,9 +16,13 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "drizzle-kit": "^0.30.6",
-    "drizzle-orm": "^0.38.4",
-    "vite": "^5.4.11"
+    "@vitejs/plugin-react": "6.1.1",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "esbuild": "0.28.2",
+    "vite": "8.4.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   }
 }
